@@ -8,7 +8,6 @@ const maxHistoryLength = 12;
 exports.mochiChat = onCall(
   {
     region: "us-central1",
-    enforceAppCheck: true,
     maxInstances: 2,
     secrets: [geminiApiKey],
   },
