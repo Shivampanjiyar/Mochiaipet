@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "363916322216",
+    "project_id": "mochi-ai-pet-ea5f8",
+    "storage_bucket": "mochi-ai-pet-ea5f8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:363916322216:android:218d95bf164345d61ca99d",
+        "android_client_info": {
+          "package_name": "com.mochi.pet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAbOH_O-8a0-Jo9f-WxB81k_22zZREXwFM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
