@@ -36,5 +36,4 @@ dependencies {
     implementation("androidx.savedstate:savedstate-ktx:1.2.1")
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-functions")
-    implementation("com.google.firebase:firebase-appcheck-playintegrity")
 }
