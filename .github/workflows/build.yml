@@ -8,8 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip project
-        run: unzip -o -q MochiAIPet.zip -x '.github/*'
+      - name: Unzip project if source files are missing
+        run: if [ -f MochiAIPet.zip ] && [ ! -f app/build.gradle.kts ]; then unzip -o -q MochiAIPet.zip -x '.github/*'; fi
 
       - uses: actions/setup-java@v4
         with:
