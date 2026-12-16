@@ -51,7 +51,7 @@ fun ChatScreen(onBack: () -> Unit) {
             .getHttpsCallable("mochiChat")
             .call(mapOf("history" to history))
             .addOnSuccessListener { result ->
-                val reply = (result.data as? Map<*, *>)?.get("reply") as? String
+                val reply = (result.getData() as? Map<*, *>)?.get("reply") as? String
                 if (reply.isNullOrBlank()) {
                     error = "Mochi received an empty reply. Please try again."
                 } else {

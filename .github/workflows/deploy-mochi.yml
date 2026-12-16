@@ -1,0 +1,39 @@
+name: Deploy Mochi Cloud Function
+
+on:
+  workflow_dispatch:
+    inputs:
+      firebase_project_id:
+        description: Firebase project ID
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
+
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools
+
+      - name: Deploy mochiChat
+        env:
+          FIREBASE_PROJECT_ID: ${{ inputs.firebase_project_id }}
+        run: |
+          if [[ ! "$FIREBASE_PROJECT_ID" =~ ^[a-z][a-z0-9-]{4,28}[a-z0-9]$ ]]; then
+            echo "Invalid Firebase project ID."
+            exit 1
+          fi
+          firebase deploy --only functions:mochiChat --project "$FIREBASE_PROJECT_ID" --non-interactive
